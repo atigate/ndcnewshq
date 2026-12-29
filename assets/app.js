@@ -109,3 +109,12 @@ cp?.addEventListener("click", async () => { try { await navigator.clipboard.writ
 // A photo that cannot load leaves no broken frame
 $$(".pic img, figure img").forEach(i => { const drop = () => i.closest(".pic, figure").remove(); if (i.complete && i.currentSrc && !i.naturalWidth) drop(); else i.addEventListener("error", drop); });
 }
+
+// Links to a part of a page: the text can move while the page loads, so land again once it has settled
+if (location.hash.length > 1) {
+  const spot = document.getElementById(location.hash.slice(1));
+  let moved = false;
+  for (const e of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+  const land = () => { if (spot && !moved) spot.scrollIntoView({ behavior: "instant" }); };
+  addEventListener("load", () => { land(); document.fonts?.ready.then(land); setTimeout(land, 400); });
+}
