@@ -214,4 +214,8 @@ figure.wrap{width:100%}figure img{border-radius:0}figure.tall img{max-width:none
 dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0}
 }
 @media(max-width:374px){.dots button{width:27px}.dots{padding:0 3px}.tile b{font-size:15px}.tile time{font-size:13px}.tile>span{padding:10px}.vid svg{inset:10px auto auto 10px;width:32px;padding:.5em}.mast{gap:7px}.mast .brand{font-size:clamp(18.5px,5.8vw,21px)}.burger{padding:8px 9px;font-size:15px}}
+/* Leader pages: the hero, stripe and profile share the width of the header, from the logo to the search button */
+@media(min-width:701px){.boxed,.boxed+.bio{width:min(1480px,100% - 2*var(--g));margin-inline:auto}.hero.boxed{container-type:inline-size;margin-top:24px;--in:max(76px,10cqw)}
+.boxed .slides{margin-right:-1px}.boxed .slide{height:clamp(420px,33.5cqw,500px)}.boxed .slide h2{font-size:clamp(34px,4.3cqw,64px)}.boxed .slide h2+p{font-size:clamp(18px,1.7cqw,24px)}.boxed .badge{width:clamp(96px,7.8cqw,116px)}
+.boxed+.bio{padding-inline:clamp(24px,3vw,48px)}.boxed+.bio .wrap{width:100%}}
 @media print{header,.find,.share,.tint,.stripe,footer,dialog{display:none}}
