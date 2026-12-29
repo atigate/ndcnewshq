@@ -88,7 +88,7 @@ html:not(.js) :is(.arr,.dots){display:none}
 .story .top{padding:40px 0 28px;max-width:960px}.story h1{font-size:clamp(36px,5.6vw,68px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.022em}
 .story .by{margin-top:18px}.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.share [data-wa]{background:var(--green);border-color:var(--green);color:#fff}
 /* The minister's profile on his stories */
-.bio{background:var(--green);color:#fff;padding:clamp(36px,4vw,64px) 0}.bio .wrap{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}.bio .pic img{aspect-ratio:4/5;border-radius:var(--r)}
+.stripe+.bio{margin-top:-1px}.bio{background:var(--green);color:#fff;padding:clamp(36px,4vw,64px) 0}.bio .wrap{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}.bio .pic img{aspect-ratio:4/5;border-radius:var(--r)}
 .bio .role{font-weight:700;font-size:18px}.bio h2{font-size:clamp(38px,5vw,76px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.022em;margin:6px 0 16px}.bio h2+p{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
 .bio dl{margin:24px 0 20px}.bio dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #ffffff59}.bio dt{font-weight:700}.bio dd{margin:0}.bio .small,.bio a{color:#fff}.bio :focus-visible{outline-color:#fff}
 figure.wrap{max-width:960px}figure img{aspect-ratio:16/9;max-height:min(560px,75vh);border-radius:var(--r)}figcaption{margin-top:9px}
