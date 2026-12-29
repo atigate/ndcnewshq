@@ -54,9 +54,9 @@ html:not(.js) :is(.arr,.dots){display:none}
 .meta{display:flex;gap:12px;margin-bottom:6px}.meta a{color:var(--green);font-weight:700;text-decoration:none}.meta a:hover{text-decoration:underline}
 .lead{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:var(--gap);padding-top:clamp(20px,2.4vw,36px)}
 .lead .pic{display:block}.lead .pic img{border-radius:var(--r)}
-.lead h2.sec{margin-bottom:22px}.minister article{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);align-items:center}.minister article.plain{grid-template-columns:minmax(0,1fr)}
+.lead h2.sec{margin-bottom:22px}.minister article{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);align-items:center}.minister article.plain{grid-template-columns:minmax(0,1fr)}
 .minister .pic img{aspect-ratio:4/5}.minister .meta{margin-top:0}.minister .also{margin-top:clamp(24px,2.4vw,36px)}.minister .also h3{font-size:21px;line-height:1.15}
-.minister article>div>h3{font-size:clamp(30px,3.7vw,62px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.02em}
+.minister article>div>h3{font-size:clamp(30px,2.95vw,50px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.02em}
 .dek{font-size:clamp(18px,1.6vw,21px);line-height:1.42;color:#333;margin-top:12px;max-width:40em}
 .board{background:var(--ink);color:#fff;padding:clamp(20px,2vw,32px);border-radius:var(--r);display:flex;flex-direction:column}
 .board h2{font-size:28px}.board>p{color:#c9d1cc;margin-top:6px}.board .small{color:#c9d1cc}
@@ -89,6 +89,10 @@ html:not(.js) :is(.arr,.dots){display:none}
 
 .story .top{padding:40px 0 28px;max-width:960px}.story h1{font-size:clamp(36px,5.6vw,68px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.022em}
 .story .by{margin-top:18px}.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.share [data-wa]{background:var(--green);border-color:var(--green);color:#fff}
+/* The minister's profile on his stories */
+.bio{background:var(--green);color:#fff;padding:clamp(36px,4vw,64px) 0}.bio .wrap{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}.bio .pic img{aspect-ratio:4/5;border-radius:var(--r)}
+.bio .role{font-weight:700;font-size:18px}.bio h2{font-size:clamp(38px,5vw,76px);line-height:1;font-stretch:84%;font-weight:850;letter-spacing:-.022em;margin:6px 0 16px}.bio h2+p{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.bio dl{margin:24px 0 20px}.bio dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #ffffff59}.bio dt{font-weight:700}.bio dd{margin:0}.bio .small,.bio a{color:#fff}.bio :focus-visible{outline-color:#fff}
 figure.wrap{max-width:960px}figure img{aspect-ratio:16/9;max-height:min(560px,75vh);border-radius:var(--r)}figcaption{margin-top:9px}
 figure.tall img{aspect-ratio:4/5;max-height:none;max-width:440px}
 .text{max-width:680px;padding:34px 0 60px;font-size:19px;line-height:1.62}
@@ -185,7 +189,7 @@ nav a[aria-current],.js nav a[aria-current]{color:var(--green)}
 .ask form div{grid-template-columns:minmax(0,1fr)}
 .cap{flex-direction:column;align-items:stretch;gap:12px}.cap [data-shut]{flex:1}.stage img{max-height:62dvh}
 .tile time{font-size:14px}.vid svg{inset:16px auto auto 14px;margin:0;width:46px}
-.minister article{grid-template-columns:minmax(0,1fr)}.minister .pic img{aspect-ratio:1}
+.minister article{grid-template-columns:minmax(0,1fr)}.minister .pic img{aspect-ratio:4/5}.bio .wrap{grid-template-columns:minmax(0,1fr)}.bio dl div{grid-template-columns:minmax(0,1fr);gap:2px}
 .board{display:flex}.board .bars{margin:22px 0 4px}
 .front,.split,.filters{grid-template-columns:minmax(0,1fr)}.split>:nth-child(3):last-child .links{grid-template-columns:minmax(0,1fr)}
 .front .card,.three .card{display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,29vw,150px);gap:14px}

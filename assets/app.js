@@ -40,6 +40,10 @@ if (track) {
   addEventListener("resize", () => track.scrollTo({ left: at * track.clientWidth, behavior: "auto" }));
   $(".arr.p").addEventListener("click", () => go(at - 1)); $(".arr.n").addEventListener("click", () => go(at + 1));
   dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  // Links to a part of the same page: a slide still in motion can cancel the browser's own jump, so stop it first
+  track.addEventListener("click", e => { const l = e.target.closest('a[href^="#"]'), to = l && document.getElementById(l.hash.slice(1)); if (!to) return; e.preventDefault();
+    track.scrollTo({ left: all.indexOf(l.closest(".slide")) * track.clientWidth, behavior: "instant" }); history.pushState(null, "", l.hash);
+    to.tabIndex = -1; to.style.outline = "none"; to.focus({ preventScroll: true }); requestAnimationFrame(() => to.scrollIntoView({ behavior: "instant" })); });
   play.addEventListener("click", () => { on = !on; last = Date.now(); label(); });
   box.addEventListener("pointerenter", e => { hold = e.pointerType === "mouse"; }); box.addEventListener("pointerleave", () => { hold = false; last = Date.now(); });
   setInterval(() => { if (!on || hold || document.hidden || (box.contains(document.activeElement) && document.activeElement !== play)) { last = Date.now(); return; } if (Date.now() - last > 7000) { last = Date.now(); go(at + 1); } }, 500);
