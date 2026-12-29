@@ -108,6 +108,22 @@ cp?.addEventListener("click", async () => { try { await navigator.clipboard.writ
 
 // A photo that cannot load leaves no broken frame
 $$(".pic img, figure img").forEach(i => { const drop = () => i.closest(".pic, figure").remove(); if (i.complete && i.currentSrc && !i.naturalWidth) drop(); else i.addEventListener("error", drop); });
+
+// Leader buttons: open a short card on this page
+const whoBox = $("#who");
+if (whoBox) {
+  const all = $("#allmins"), list = $(".mins");
+  all.hidden = false;
+  all.addEventListener("click", () => { list.classList.add("all"); all.remove(); $("li:nth-child(9)>a", list).focus(); });
+  $$("[data-who]").forEach(a => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    $("div", whoBox).replaceChildren(a.nextElementSibling.content.cloneNode(true));
+    $("h2", whoBox).id = "whon";
+    whoBox.showModal(); whoBox.scrollTop = 0;
+  }));
+  whoBox.addEventListener("click", e => { if (e.target === whoBox || e.target.closest("[data-shut]")) whoBox.close(); });
+}
 }
 
 // Links to a part of a page: the text can move while the page loads, so land again once it has settled
