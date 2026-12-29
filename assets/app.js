@@ -50,19 +50,6 @@ if (track) {
   label();
 }
 
-// Wire filters, kept in the address so a view can be shared
-const wf = $("#wf");
-if (wf) {
-  const f = wf.elements, rows = $$("#wl li"), p = new URLSearchParams(location.search);
-  f.q.value = p.get("q") ?? ""; f.src.value = p.get("src") ?? ""; if (f.src.selectedIndex < 0) f.src.value = "";
-  const run = () => { const w = norm(f.q.value.trim()); let n = 0;
-    for (const r of rows) { const ok = (!w || norm(r.textContent).includes(w)) && (!f.src.value || r.dataset.src === f.src.value); r.hidden = !ok; n += ok; }
-    $("#count").textContent = n ? `${n} headline${n === 1 ? "" : "s"}` : "No headlines match. Clear a filter to see more.";
-    const s = new URLSearchParams(); if (w) s.set("q", f.q.value.trim()); if (f.src.value) s.set("src", f.src.value);
-    try { history.replaceState(null, "", String(s) ? "?" + s : location.pathname); } catch {} };
-  wf.addEventListener("input", run); wf.addEventListener("submit", e => e.preventDefault()); run();
-}
-
 // Gallery: filter, load more, and a viewer for photos and videos
 const tiles = $(".tiles"), view = $("#viewer");
 if (tiles) {
