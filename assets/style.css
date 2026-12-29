@@ -196,6 +196,7 @@ nav a[aria-current],.js nav a[aria-current]{color:var(--green)}
 .three{grid-template-columns:minmax(0,1fr)}.three .card .pic{order:2;margin:0}.three .plain,.front .plain{grid-template-columns:minmax(0,1fr)}
 :is(.front,.three) .card .pic img{aspect-ratio:1}:is(.front,.three) .card h3{font-size:20px}:is(.front,.three) .card>div>p:not(.meta){display:none}
 .three .card+.card{border-top:1px solid var(--line);padding-top:18px}
+.grid.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.posts .card{display:block}.posts .card+.card{border:0;padding:0}.posts .card .pic{margin:0 0 10px}.posts .card .pic img{aspect-ratio:4/3}.posts .card h3{font-size:18px}.posts .meta{flex-wrap:wrap;gap:0 10px}
 .swipe{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);margin-inline:calc(var(--g)*-1);padding:0 var(--g) 10px}.swipe .card{scroll-snap-align:start}
 .list .card{grid-template-columns:minmax(0,1fr);gap:14px}.list .card .pic{order:0}.list .card .pic img{aspect-ratio:16/9}
 .wide li,.people dl>div{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:1fr 1fr}
