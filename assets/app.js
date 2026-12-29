@@ -62,7 +62,7 @@ if (tiles) {
     if (d.video) { m.title = $("b", a).lastChild.textContent; m.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; m.allowFullscreen = true; m.referrerPolicy = "strict-origin-when-cross-origin"; m.src = `https://www.youtube-nocookie.com/embed/${d.video}?autoplay=1&rel=0`; } else { m.alt = d.cap; m.src = d.big; }
     stage.replaceChildren(m); $("b", view).textContent = $("b", a).lastChild.textContent + "."; $(".cap p>span", view).textContent = d.cap;
     const link = (t, h) => { const x = document.createElement("a"); x.href = h; x.textContent = t; return x; };
-    small.replaceChildren($("time", a).textContent + (d.video ? ". Video: " : ". Photo: "), link(d.credit, a.href), ...(d.lic ? [", ", link(d.lic, d.licurl)] : []));
+    small.replaceChildren($("time", a).textContent + (d.video ? ". Video: " : ". Photo: "), link(d.credit, a.href), ...(d.lic ? [", ", link(d.lic, d.licurl)] : []), ...("read" in d ? [". ", link("Read the full story", a.href)] : []));
     if (!view.open) view.showModal(); };
   const step = n => { const seen = items.filter(l => !l.hidden); open(seen[(seen.indexOf(now) + n + seen.length) % seen.length]); };
   tiles.addEventListener("click", e => { const l = e.target.closest("li"); if (!l || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(l); });
@@ -114,7 +114,7 @@ const whoBox = $("#who");
 if (whoBox) {
   const all = $("#allmins"), list = $(".mins");
   all.hidden = false;
-  all.addEventListener("click", () => { list.classList.add("all"); all.remove(); $("li:nth-child(9)>a", list).focus(); });
+  all.addEventListener("click", () => { const next = $$("li", list).find(l => !l.offsetHeight); list.classList.add("all"); all.remove(); $("a", next).focus(); });
   $$("[data-who]").forEach(a => a.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
